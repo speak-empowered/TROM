@@ -3,6 +3,8 @@ import { extname } from 'node:path';
 
 const root = new URL('../', import.meta.url);
 const contentTypes = {
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -31,6 +33,8 @@ async function includeAssets(directory) {
 const pages = (await readdir(root)).filter(name => name.endsWith('.html')).sort();
 for (const page of pages) await include(page);
 await includeAssets('assets');
+await include('robots.txt');
+await include('sitemap.xml');
 
 const output = new URL('dist/', root);
 await rm(output, { recursive: true, force: true });

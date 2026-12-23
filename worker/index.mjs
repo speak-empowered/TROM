@@ -7,7 +7,7 @@ function submissionResponse(request, status, error) {
     return Response.json(error ? { error } : { received: true }, { status, headers });
   }
   if (error) return new Response(error, { status, headers });
-  return new Response(null, { status: 303, headers: { ...headers, Location: new URL(request.url).pathname.startsWith('/coaching-thank-you') ? '/coaching-thank-you' : '/contact.html?received=1#contact-status' } });
+  return new Response(null, { status: 303, headers: { ...headers, Location: new URL(request.url).pathname.startsWith('/coaching-thank-you') ? '/coaching-thank-you' : '/contact-thank-you' } });
 }
 
 async function submitContact(request, env, url) {
@@ -88,7 +88,7 @@ async function submitContact(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (['/coaching-thank-you', '/coaching-thank-you.html'].includes(url.pathname) && request.method === 'POST') {
+    if (['/coaching-thank-you', '/coaching-thank-you.html', '/contact-thank-you', '/contact-thank-you.html'].includes(url.pathname) && request.method === 'POST') {
       return submitContact(request, env, url);
     }
     if (url.pathname === '/api/contact') {
