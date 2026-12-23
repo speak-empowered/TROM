@@ -7,7 +7,7 @@ function submissionResponse(request, status, error) {
     return Response.json(error ? { error } : { received: true }, { status, headers });
   }
   if (error) return new Response(error, { status, headers });
-  return new Response(null, { status: 303, headers: { ...headers, Location: '/contact.html?received=1#contact-status' } });
+  return new Response(null, { status: 303, headers: { ...headers, Location: new URL(request.url).pathname.startsWith('/coaching-thank-you') ? '/coaching-thank-you' : '/contact.html?received=1#contact-status' } });
 }
 
 async function submitContact(request, env, url) {
@@ -42,8 +42,33 @@ async function submitContact(request, env, url) {
   if (fields.get('website')) return fail(400, 'Please leave the website field blank.');
   const name = fields.get('name')?.trim() ?? '';
   const email = fields.get('email')?.trim() ?? '';
-  const topic = fields.get('topic') ?? '';
-  const message = fields.get('message')?.trim() ?? '';
+  const coaching = fields.get('form-name') === 'coaching-interest';
+  const topic = coaching ? 'coaching' : fields.get('topic') ?? '';
+  let message = fields.get('message')?.trim() ?? '';
+  if (coaching) {
+    const reason = fields.get('reason')?.trim() ?? '';
+    const goals = fields.get('goals')?.trim() ?? '';
+    const notes = fields.get('notes')?.trim() ?? '';
+    const experience = fields.get('experience') ?? '';
+    const supportLabels = {
+      'identity-faith': 'Identity and faith', 'healing-restoration': 'Healing and restoration',
+      relationships: 'Marriage and relationships', fatherhood: 'Fatherhood',
+      'purpose-direction': 'Purpose and direction', leadership: 'Leadership', other: 'Other',
+    };
+    const support = fields.getAll('support');
+    if (!reason || reason.length > 1500 || !goals || goals.length > 1500 || notes.length > 1000 ||
+        !['', 'yes', 'no'].includes(experience) || support.length > 7 ||
+        support.some(value => !Object.hasOwn(supportLabels, value))) {
+      return fail(400, 'Please complete the required coaching fields and keep your responses within the stated limits.');
+    }
+    message = [
+      'Coaching Interest Form', 'What prompted you to explore coaching?\n' + reason,
+      'Support interests: ' + (support.map(value => supportLabels[value]).join(', ') || 'Not selected'),
+      'What would you hope to gain?\n' + goals,
+      'Worked with a coach before: ' + (experience || 'Not answered'),
+      'Anything else: ' + (notes || 'Not provided'),
+    ].join('\n\n');
+  }
   if (!name || name.length > 120 || email.length > 254 || !/^[^\s@]+@[^\s@]+$/.test(email) ||
       !topics.has(topic) || !message || message.length > 5000) {
     return fail(400, 'Please enter your name, a valid email, a topic, and a message.');
@@ -63,6 +88,9 @@ async function submitContact(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (['/coaching-thank-you', '/coaching-thank-you.html'].includes(url.pathname) && request.method === 'POST') {
+      return submitContact(request, env, url);
+    }
     if (url.pathname === '/api/contact') {
       if (request.method === 'POST') return submitContact(request, env, url);
       return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });

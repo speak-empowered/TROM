@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Men’s Coaching | The One More</title>
-  <meta name="description" content="Inquire about Eli Brackenbury’s faith-centered men’s coaching and explore themes of identity, healing, and purpose.">
-  <link rel="stylesheet" href="assets/site.css?v=20261118-footer">
+  <meta name="description" content="Share your interest in coaching with Eli Brackenbury and tell him about your season, goals, and the support you are looking for.">
+  <link rel="stylesheet" href="assets/site.css?v=20261223-coaching">
   <link rel="icon" href="assets/images/hybrid%20cross%20logo.png" type="image/png">
 </head>
 <body>
@@ -21,13 +21,13 @@
     <section class="section subhero compact-subhero">
       <div class="wrap grid two">
         <div><p class="kicker">The One More Coaching</p><h1>Take the next step <em>in faith.</em></h1>
-        <p class="lede">Men’s coaching with Eli starts with the season you’re in. Explore what following Jesus looks like in the decisions you face and the people you serve as a husband, father, or leader.</p>
-        <div class="actions"><a class="button" href="contact.html?topic=coaching#contact-form">Ask about coaching</a></div></div>
+        <p class="lede">Eli is exploring ways to support men as they grow in faith, work through challenges, and live with greater intention. Share where you are in your journey and what support you’re looking for.</p>
+        <div class="actions"><a class="button" href="#coaching-interest">Share your interest</a></div></div>
         <img class="intro-photo" src="assets/images/eli-brackenbury.webp" alt="Eli Brackenbury" width="900" height="900">
       </div>
     </section>
     <section class="section">
-      <div class="wrap"><h2>What you might want to work on</h2><p class="lede">The <a href="book.html#framework">Restoration Framework</a> gives you a place to start the conversation.</p>
+      <div class="wrap"><h2>Potential areas of conversation</h2><p class="lede">Themes from the <a href="book.html#framework">Restoration Framework</a> offer a starting point for exploring what matters to you.</p>
         <div class="grid three topics home-links">
           <article><h3><svg class="step-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Identity</span></h3><p>Look at the roles, expectations, and old stories you’ve used to define yourself. What changes when you begin with who you are in Christ?</p></article>
           <article><h3><svg class="step-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/><path d="M12 9v6M9 12h6"/></svg><span>Healing</span></h3><p>Make room to talk honestly about hurt and see where it still shows up in your habits and relationships.</p></article>
@@ -35,9 +35,43 @@
         </div>
       </div>
     </section>
-    <section class="section banded">
-      <div class="wrap"><div class="narrow coaching-invitation"><h2>Interested in coaching?</h2><p class="lede">Tell Eli a little about the season you’re in and what you’d like to work through. Ask about availability, the format, and whether the program is a fit.</p>
-      <a class="button" href="contact.html?topic=coaching#contact-form">Get in touch</a></div></div>
+    <section class="section banded" id="coaching-interest" aria-labelledby="coaching-form-title">
+      <div class="wrap coaching-interest-wrap">
+        <div class="coaching-invitation">
+          <p class="kicker">Coaching Interest Form</p>
+          <h2 id="coaching-form-title">Interested in coaching with Eli?</h2>
+          <p>Every man’s journey is different. Eli is exploring ways to support men as they grow in faith, work through challenges, and live with greater intention. Share a little about yourself and what you’re looking for. Your responses will help Eli understand your needs and explore whether there may be a fit.</p>
+        </div>
+        <form class="contact-form coaching-interest-form" id="coaching-interest-form" name="coaching-interest" method="POST" action="/coaching-thank-you" data-netlify="true" netlify-honeypot="website" aria-labelledby="coaching-form-title">
+          <input type="hidden" name="form-name" value="coaching-interest">
+          <p class="coaching-honeypot" hidden><label>Leave this blank <input name="website" tabindex="-1" autocomplete="off"></label></p>
+          <p class="coaching-form-note">Fields marked * are required.</p>
+          <div class="coaching-form-row">
+            <div><label for="coaching-name">Name *</label><input id="coaching-name" name="name" autocomplete="name" required maxlength="120"></div>
+            <div><label for="coaching-email">Email *</label><input id="coaching-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+          </div>
+          <label for="coaching-reason">What prompted you to explore coaching at this time? *</label>
+          <textarea id="coaching-reason" name="reason" rows="4" required maxlength="1500"></textarea>
+          <fieldset class="coaching-support"><legend>What would you most like support with?</legend><p id="support-hint">Select any that apply.</p>
+            <label class="coaching-checkbox" for="support-0"><input id="support-0" type="checkbox" name="support" value="identity-faith" aria-describedby="support-hint"><span>Identity and faith</span></label>
+            <label class="coaching-checkbox" for="support-1"><input id="support-1" type="checkbox" name="support" value="healing-restoration" aria-describedby="support-hint"><span>Healing and restoration</span></label>
+            <label class="coaching-checkbox" for="support-2"><input id="support-2" type="checkbox" name="support" value="relationships" aria-describedby="support-hint"><span>Marriage and relationships</span></label>
+            <label class="coaching-checkbox" for="support-3"><input id="support-3" type="checkbox" name="support" value="fatherhood" aria-describedby="support-hint"><span>Fatherhood</span></label>
+            <label class="coaching-checkbox" for="support-4"><input id="support-4" type="checkbox" name="support" value="purpose-direction" aria-describedby="support-hint"><span>Purpose and direction</span></label>
+            <label class="coaching-checkbox" for="support-5"><input id="support-5" type="checkbox" name="support" value="leadership" aria-describedby="support-hint"><span>Leadership</span></label>
+            <label class="coaching-checkbox" for="support-6"><input id="support-6" type="checkbox" name="support" value="other" aria-describedby="support-hint"><span>Other</span></label>
+          </fieldset>
+          <label for="coaching-goals">What would you hope to gain from coaching? *</label>
+          <textarea id="coaching-goals" name="goals" rows="4" required maxlength="1500"></textarea>
+          <label for="coaching-experience">Have you worked with a coach before? <span class="coaching-optional">(optional)</span></label>
+          <select id="coaching-experience" name="experience"><option value="">Select an option</option><option value="yes">Yes</option><option value="no">No</option></select>
+          <label for="coaching-notes">Anything else you’d like Eli to know? <span class="coaching-optional">(optional)</span></label>
+          <textarea id="coaching-notes" name="notes" rows="4" maxlength="1000"></textarea>
+          <p class="coaching-form-note">Eli will use your responses to follow up about your interest in coaching.</p>
+          <button class="button" type="submit">Share Your Interest</button>
+          <p class="contact-status" id="coaching-status" role="status" tabindex="-1"></p>
+        </form>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
@@ -50,5 +84,6 @@
       <div class="footer-contact"><nav class="footer-socials" aria-label="Eli’s social profiles"><a href="https://www.facebook.com/elibrackenbury" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14 22v-9h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.5A23 23 0 0 0 15 1c-3 0-5 1.9-5 5.3V9H7v4h3v9h4Z"/></svg><span>Facebook</span></a><a href="https://www.tiktok.com/@murse_brack" target="_blank" rel="noopener noreferrer" aria-label="TikTok (opens in a new tab)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.5 2c.2 2.3 1.5 4.1 4 4.5V10a9.5 9.5 0 0 1-4-1.2v7.1A6.1 6.1 0 1 1 10.4 10v3.6a2.5 2.5 0 1 0 2.5 2.5V2h3.6Z"/></svg><span>TikTok</span></a><a href="https://www.linkedin.com/in/elibrackenbury" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.5 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM2.4 9h4.2v13H2.4V9Zm7 0h4v1.8a4.5 4.5 0 0 1 4-2.1c4.3 0 4.6 2.8 4.6 6.4V22h-4.2v-6.1c0-1.5 0-3.6-2.2-3.6s-2.1 1.7-2.1 3.5V22H9.4V9Z"/></svg><span>LinkedIn</span></a><a href="https://www.podmatch.com/member/ebrack" target="_blank" rel="noopener noreferrer" aria-label="PodMatch (opens in a new tab)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="12" rx="4"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></g></svg><span>PodMatch</span></a></nav></div>
     </div>
   </footer>
+  <script src="assets/coaching.js" defer></script>
 </body>
 </html>

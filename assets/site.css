@@ -278,3 +278,22 @@ blockquote p { font: 400 clamp(1.7rem, 3vw, 2.5rem)/1.15 var(--serif); margin: 0
 .podcast-guiding h2 { font-size: clamp(1.75rem, 3.5vw, 3.25rem); line-height: 1.45; }
 @media (max-width: 900px) { .podcast-beliefs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .podcast-purpose-cards, .podcast-beliefs { grid-template-columns: 1fr; } }
+
+/* Coaching interest form */
+#coaching-interest { scroll-margin-top: 11rem; }
+.coaching-interest-wrap { max-width: 850px; }
+.coaching-invitation { max-width: 46rem; margin-bottom: 2rem; }
+.coaching-interest-form { max-width: none; padding: clamp(1.3rem, 4vw, 2.5rem); border: 1px solid #d9d0bd; border-radius: .3rem; background: #fff; color: #0b2237; }
+.coaching-interest-form input, .coaching-interest-form select, .coaching-interest-form textarea { background: #fff; color: #0b2237; color-scheme: light; border-color: #83909a; }
+.coaching-interest-form textarea { min-height: 7rem; }
+.coaching-interest-form :focus-visible { outline-color: #866329; }
+.coaching-form-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.coaching-support { min-width: 0; margin: 0 0 1.25rem; padding: 1rem; border: 1px solid #83909a; border-radius: .3rem; }
+.coaching-support legend { font-weight: 700; }
+.coaching-support p, .coaching-form-note, .coaching-optional { color: #465867; font-weight: 400; }
+.coaching-interest-form .coaching-checkbox { display: flex; align-items: center; gap: .7rem; margin-bottom: .6rem; font-weight: 400; cursor: pointer; }
+.coaching-interest-form input[type="checkbox"] { width: 1.15rem; height: 1.15rem; margin: 0; padding: 0; flex-shrink: 0; accent-color: #866329; }
+.coaching-interest-form .coaching-honeypot { display: none; }
+.coaching-form-note { font-size: .95rem; }
+.coaching-interest-form .contact-status { line-height: 1.6; }
+@media (max-width: 600px) { .coaching-form-row { grid-template-columns: 1fr; gap: 0; } }
