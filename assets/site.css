@@ -349,3 +349,6 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .contact-section #contact-form { margin-inline: auto; }
 @media (max-width: 360px) { .brand img { width: 160px; } }
 @media (max-width: 720px) { .hero .kicker { display: table; padding: .35rem .55rem; background: #101a23e6; border-left: 2px solid var(--gold); } }
+
+.subhero h1.eli-name-heading { font-size: clamp(1.5rem, 3.25vw, 3.25rem); white-space: nowrap; letter-spacing: -.025em; }
+@media (max-width: 720px) { .subhero h1.eli-name-heading { font-size: clamp(1.5rem, 5.3vw, 2.4rem); } }
