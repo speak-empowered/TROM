@@ -257,3 +257,24 @@ blockquote p { font: 400 clamp(1.7rem, 3vw, 2.5rem)/1.15 var(--serif); margin: 0
 .restoration-verse { margin: 1.5rem 0 0; }
 .restoration-verse p { font-family: var(--sans); font-size: 1.05rem; line-height: 1.65; }
 .restoration-verse cite { display: block; margin-top: .65rem; color: var(--gold); font-size: .95rem; font-style: normal; font-weight: 600; }
+
+/* The One More Podcast vision */
+.podcast-vision-hero { padding-top: clamp(2.25rem, 4vw, 4rem); }
+.podcast-vision-hero h1 { font-size: clamp(2.5rem, 4.6vw, 4.7rem); }
+.podcast-hero-message { color: var(--gold); font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 600; line-height: 1.5; }
+.podcast-reading { max-width: 850px; }
+#podcast-vision { scroll-margin-top: 12rem; }
+.podcast-purpose-cards { margin-top: 0; }
+.podcast-purpose-cards h2 { font-size: clamp(1.6rem, 2.5vw, 2.25rem); }
+.podcast-purpose-cards article p { max-width: none; }
+.podcast-purpose-cards article p:last-child { margin-bottom: 0; }
+.podcast-section-title { text-align: center; }
+.podcast-beliefs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.podcast-beliefs li { position: relative; padding: 1.5rem 1.5rem 1.5rem 3.25rem; background: #fff; color: #0b2237; border: 1px solid #d9d0bd; border-radius: .3rem; }
+.podcast-beliefs li::before { content: '✓'; position: absolute; left: 1.3rem; top: 1.5rem; color: #866329; font-weight: 700; }
+.podcast-emphasis { border-left: 2px solid var(--gold); padding-left: 1.2rem; color: var(--gold); font-size: 1.15rem; }
+.podcast-guiding { background: #fff; color: #0b2237; text-align: center; }
+.podcast-guiding .kicker { color: #866329; }
+.podcast-guiding h2 { font-size: clamp(1.75rem, 3.5vw, 3.25rem); line-height: 1.45; }
+@media (max-width: 900px) { .podcast-beliefs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .podcast-purpose-cards, .podcast-beliefs { grid-template-columns: 1fr; } }
