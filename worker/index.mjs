@@ -50,6 +50,8 @@ async function submitContact(request, env, url) {
     const goals = fields.get('goals')?.trim() ?? '';
     const notes = fields.get('notes')?.trim() ?? '';
     const experience = fields.get('experience') ?? '';
+    const opportunity = fields.get('opportunity') ?? '';
+    const opportunityLabels = { brotherhood: 'Brotherhood — fellowship and encouragement', circle: 'Restoration Circle — group mentoring', journey: 'Restoration Journey — guided small-group experience', 'not-sure': 'I’m not sure yet' };
     const supportLabels = {
       'identity-faith': 'Identity and faith', 'healing-restoration': 'Healing and restoration',
       relationships: 'Marriage and relationships', fatherhood: 'Fatherhood',
@@ -57,12 +59,14 @@ async function submitContact(request, env, url) {
     };
     const support = fields.getAll('support');
     if (!reason || reason.length > 1500 || !goals || goals.length > 1500 || notes.length > 1000 ||
-        !['', 'yes', 'no'].includes(experience) || support.length > 7 ||
+        !['', 'yes', 'no'].includes(experience) || (opportunity && !Object.hasOwn(opportunityLabels, opportunity)) || support.length > 7 ||
         support.some(value => !Object.hasOwn(supportLabels, value))) {
       return fail(400, 'Please complete the required coaching fields and keep your responses within the stated limits.');
     }
     message = [
-      'Coaching Interest Form', 'What prompted you to explore coaching?\n' + reason,
+      'Brotherhood and Mentoring Interest Form',
+      'Opportunity: ' + (opportunityLabels[opportunity] || 'Not selected'),
+      'What prompted your interest?\n' + reason,
       'Support interests: ' + (support.map(value => supportLabels[value]).join(', ') || 'Not selected'),
       'What would you hope to gain?\n' + goals,
       'Worked with a coach before: ' + (experience || 'Not answered'),
