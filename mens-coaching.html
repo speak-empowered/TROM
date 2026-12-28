@@ -50,14 +50,15 @@
         </div>
       </div>
     </section>
-    <section class="section banded" id="coaching-interest" aria-labelledby="coaching-form-title">
+    <section class="section banded" id="coaching-interest" aria-labelledby="coaching-form-title" aria-describedby="mentoring-scope coaching-privacy">
       <div class="wrap coaching-interest-wrap">
         <div class="coaching-invitation">
           <p class="kicker">Share your interest</p>
           <h2 id="coaching-form-title">Interested in brotherhood or mentoring?</h2>
           <p>You don’t need to have everything figured out. Tell Eli a little about yourself and the encouragement or support you’re looking for. Your responses will help shape what comes next.</p>
+          <p id="mentoring-scope">Eli’s role is to walk alongside men spiritually through encouragement, prayer, and reflection. Mentoring does not promise to resolve every emotional or relational struggle and is not a substitute for professional counseling.</p>
         </div>
-        <form class="contact-form coaching-interest-form" id="coaching-interest-form" name="coaching-interest" method="POST" action="/coaching-thank-you" data-netlify="true" netlify-honeypot="website" aria-labelledby="coaching-form-title">
+        <form class="contact-form coaching-interest-form" id="coaching-interest-form" name="coaching-interest" method="POST" action="/coaching-thank-you" data-netlify="true" netlify-honeypot="website" aria-labelledby="coaching-form-title" aria-describedby="mentoring-scope coaching-privacy">
           <input type="hidden" name="form-name" value="coaching-interest">
           <p class="coaching-honeypot" hidden><label>Leave this blank <input name="website" tabindex="-1" autocomplete="off"></label></p>
           <p class="coaching-form-note">Fields marked * are required.</p>
@@ -91,7 +92,7 @@
           <select id="coaching-experience" name="experience"><option value="">Select an option</option><option value="yes">Yes</option><option value="no">No</option></select>
           <label for="coaching-notes">Anything else you’d like Eli to know? <span class="coaching-optional">(optional)</span></label>
           <textarea id="coaching-notes" name="notes" rows="4" maxlength="1000"></textarea>
-          <p class="coaching-form-note">Eli will use your responses to follow up about your interest in brotherhood or mentoring.</p>
+          <p class="coaching-form-note" id="coaching-privacy">Your information will be used to respond to your inquiry and explore potential brotherhood or mentoring opportunities. Please share only what you’re comfortable sharing at this stage.</p>
           <button class="button" type="submit">Share Your Interest</button>
           <p class="contact-status" id="coaching-status" role="status" tabindex="-1"></p>
         </form>

@@ -40,9 +40,9 @@
     </section>
     <section class="section contact-section">
       <div class="wrap">
-        <form class="contact-form coaching-interest-form" id="contact-form" name="contact" method="post" action="/contact-thank-you" data-netlify="true" netlify-honeypot="website">
+        <form class="contact-form coaching-interest-form" id="contact-form" name="contact" method="post" action="/contact-thank-you" data-netlify="true" netlify-honeypot="website" aria-describedby="contact-privacy">
           <input type="hidden" name="form-name" value="contact">
-          <p class="muted">All fields are required. Eli will use your details to respond to your inquiry.</p>
+          <p class="muted">All fields are required.</p>
           <label for="contact-name">Name</label>
           <input id="contact-name" name="name" autocomplete="name" maxlength="120" required>
           <label for="contact-email">Email</label>
@@ -61,6 +61,7 @@
           <label for="contact-message">Message</label>
           <textarea id="contact-message" name="message" rows="6" maxlength="5000" required></textarea>
           <div hidden><label for="contact-website">Leave this field blank</label><input id="contact-website" name="website" tabindex="-1" autocomplete="off"></div>
+          <p class="coaching-form-note" id="contact-privacy">Your information will be used to respond to your inquiry and explore potential brotherhood or mentoring opportunities. Please share only what you’re comfortable sharing at this stage.</p>
           <button class="button" type="submit">Send Message</button>
           <p class="contact-status" id="contact-status" role="status" tabindex="-1"></p>
         </form>
